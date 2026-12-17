@@ -1,0 +1,10 @@
+// tests/test_logic/tc08_and_patterns.hex
+// Muc tieu: Kiem tra lenh AND voi cac mau bit dac biet (0, FFFFFFFF, 55555555, AAAAAAAA)
+// Preload DMEM: [0x00]=0x00000000, [0x04]=0xFFFFFFFF, [0x08]=0x55555555, [0x0C]=0xAAAAAAAA
+E5901000  // 0x00: LDR  R1, [R0, #0x00]  ; R1 = 0x00000000 (toan 0)
+E5902004  // 0x04: LDR  R2, [R0, #0x04]  ; R2 = 0xFFFFFFFF (toan 1)
+E5903008  // 0x08: LDR  R3, [R0, #0x08]  ; R3 = 0x55555555 (xen ke 0101...)
+E590400C  // 0x0C: LDR  R4, [R0, #0x0C]  ; R4 = 0xAAAAAAAA (xen ke 1010...)
+E0025001  // 0x10: AND  R5, R2, R1       ; R5 = 0xFFFFFFFF & 0x00000000 = 0x00000000
+E0036004  // 0x14: AND  R6, R3, R4       ; R6 = 0x55555555 & 0xAAAAAAAA = 0x00000000
+E58060FC  // 0x18: STR  R6, [R0, #0xFC]  ; HALT (ghi 0 vao dia chi 0xFC)

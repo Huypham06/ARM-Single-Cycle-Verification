@@ -1,0 +1,7 @@
+// tests/test_add_sub/tc06_sub_basic_zero.hex
+// Muc tieu: Kiem tra SUB co ban va tru hai toan hang bang nhau (ket qua 0, Z=1, C=1)
+E2801028  // 0x00: ADD  R1, R0, #40      ; R1 = 40
+E2802012  // 0x04: ADD  R2, R0, #18      ; R2 = 18
+E0413002  // 0x08: SUB  R3, R1, R2       ; R3 = 40 - 18 = 22
+E0514001  // 0x0C: SUBS R4, R1, R1       ; R4 = 40 - 40 = 0 (N=0, Z=1, C=1, V=0)
+E58040FC  // 0x10: STR  R4, [R0, #0xFC]  ; HALT (ghi 0 vao dia chi 0xFC)

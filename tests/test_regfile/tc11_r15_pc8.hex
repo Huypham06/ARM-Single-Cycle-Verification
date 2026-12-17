@@ -1,0 +1,8 @@
+// tests/test_regfile/tc11_r15_pc8.hex
+// Muc tieu: Kiem tra quy uoc ARM doc R15 tra ve PC + 8 va ghi R15 lam nhay PC (PCSrc=1)
+E28F1000  // 0x00: ADD  R1,  R15, #0     ; R1 = PC + 8 = 0x00 + 8 = 0x08
+E28FF000  // 0x04: ADD  R15, R15, #0     ; PC = PC + 8 = 0x04 + 8 = 0x0C (bo qua 0x08)
+E2802063  // 0x08: ADD  R2,  R0, #99     ; [BI BO QUA] khong duoc thuc thi
+E280200B  // 0x0C: ADD  R2,  R0, #11     ; R2 = 11
+E0813002  // 0x10: ADD  R3,  R1, R2      ; R3 = 8 + 11 = 19
+E58030FC  // 0x14: STR  R3,  [R0, #0xFC] ; HALT (ghi 19 vao dia chi 0xFC)

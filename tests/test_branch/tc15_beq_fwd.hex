@@ -1,0 +1,8 @@
+// tests/test_branch/tc15_beq_fwd.hex
+// Muc tieu: Kiem tra BEQ Taken nhay tien khi Z=1 (PC = PC + 8 + 0 -> bo qua 1 lenh)
+E2801009  // 0x00: ADD  R1,  R0, #9      ; R1 = 9
+E251C009  // 0x04: SUBS R12, R1, #9      ; R12 = 9 - 9 = 0 (Z=1, C=1)
+0A000000  // 0x08: BEQ  +0               ; Z=1 -> Taken, PC = 0x08 + 8 + 0 = 0x10
+E2802063  // 0x0C: ADD  R2,  R0, #99     ; [BI BO QUA] khong duoc thuc thi
+E280200A  // 0x10: ADD  R2,  R0, #10     ; R2 = 10
+E58020FC  // 0x14: STR  R2,  [R0, #0xFC] ; HALT (ghi 10 vao dia chi 0xFC)

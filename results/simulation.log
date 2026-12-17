@@ -1,0 +1,205 @@
+========================================================================
+  ARM SINGLE-CYCLE 32-BIT VERIFICATION LOG (18 TEST CASES)
+========================================================================
+
+--- START TC01_RST_BOOT ---
+  [TC01_RST_BOOT][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801007 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC01_RST_BOOT][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2812008 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC01_RST_BOOT][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe0813002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC01_RST_BOOT][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe58030fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+[PASS] TC01_RST_BOOT          | Cycles= 4 | Errors=0
+
+--- START TC02_RST_HOT ---
+  [TC02_RST_HOT][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2501001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1000 |    MATCH
+  [TC02_RST_HOT][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe280200a | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1000 |    MATCH
+  [TC02_RST_HOT][Cyc  3] PC=0x00000000->0x00000004 | Instr=0xe2501001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1000 |    MATCH
+  [TC02_RST_HOT][Cyc  4] PC=0x00000004->0x00000008 | Instr=0xe280200a | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1000 |    MATCH
+  [TC02_RST_HOT][Cyc  5] PC=0x00000008->0x0000000c | Instr=0xe0813002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1000 |    MATCH
+  [TC02_RST_HOT][Cyc  6] PC=0x0000000c->0x00000010 | Instr=0xe58030fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=1000 |    MATCH
+[PASS] TC02_RST_HOT           | Cycles= 6 | Errors=0
+
+--- START TC03_ADD_IMM_REG ---
+  [TC03_ADD_IMM_REG][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801014 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC03_ADD_IMM_REG][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2802022 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC03_ADD_IMM_REG][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe0813002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC03_ADD_IMM_REG][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe0834001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC03_ADD_IMM_REG][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe58040fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+[PASS] TC03_ADD_IMM_REG       | Cycles= 5 | Errors=0
+
+--- START TC04_ADD_ZERO_EDGE ---
+  [TC04_ADD_ZERO_EDGE][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC04_ADD_ZERO_EDGE][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2812000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC04_ADD_ZERO_EDGE][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe28030ff | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC04_ADD_ZERO_EDGE][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe2804080 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC04_ADD_ZERO_EDGE][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe0835004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC04_ADD_ZERO_EDGE][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe58050fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+[PASS] TC04_ADD_ZERO_EDGE     | Cycles= 6 | Errors=0
+
+--- START TC05_ADD_OVF_FLAGS ---
+  [TC05_ADD_OVF_FLAGS][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe5901000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC05_ADD_OVF_FLAGS][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe5902004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC05_ADD_OVF_FLAGS][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe2913001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1001 |    MATCH
+  [TC05_ADD_OVF_FLAGS][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe2924001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC05_ADD_OVF_FLAGS][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe0935003 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0111 |    MATCH
+  [TC05_ADD_OVF_FLAGS][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe0846005 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0111 |    MATCH
+  [TC05_ADD_OVF_FLAGS][Cyc  7] PC=0x00000018->0x0000001c | Instr=0xe58060fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0111 |    MATCH
+[PASS] TC05_ADD_OVF_FLAGS     | Cycles= 7 | Errors=0
+
+--- START TC06_SUB_BASIC_ZERO ---
+  [TC06_SUB_BASIC_ZERO][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801028 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC06_SUB_BASIC_ZERO][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2802012 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC06_SUB_BASIC_ZERO][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe0413002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC06_SUB_BASIC_ZERO][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe0514001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC06_SUB_BASIC_ZERO][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe58040fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0110 |    MATCH
+[PASS] TC06_SUB_BASIC_ZERO    | Cycles= 5 | Errors=0
+
+--- START TC07_SUB_NEG_OVF ---
+  [TC07_SUB_NEG_OVF][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801005 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC07_SUB_NEG_OVF][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2502001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1000 |    MATCH
+  [TC07_SUB_NEG_OVF][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe0523001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1010 |    MATCH
+  [TC07_SUB_NEG_OVF][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe5904008 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1010 |    MATCH
+  [TC07_SUB_NEG_OVF][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe2545001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0011 |    MATCH
+  [TC07_SUB_NEG_OVF][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe58050fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0011 |    MATCH
+[PASS] TC07_SUB_NEG_OVF       | Cycles= 6 | Errors=0
+
+--- START TC08_AND_PATTERNS ---
+  [TC08_AND_PATTERNS][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe5901000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC08_AND_PATTERNS][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe5902004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC08_AND_PATTERNS][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe5903008 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC08_AND_PATTERNS][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe590400c | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC08_AND_PATTERNS][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe0025001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC08_AND_PATTERNS][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe0036004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC08_AND_PATTERNS][Cyc  7] PC=0x00000018->0x0000001c | Instr=0xe58060fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+[PASS] TC08_AND_PATTERNS      | Cycles= 7 | Errors=0
+
+--- START TC09_ORR_PATTERNS ---
+  [TC09_ORR_PATTERNS][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe5902004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC09_ORR_PATTERNS][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe5903008 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC09_ORR_PATTERNS][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe590400c | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC09_ORR_PATTERNS][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe1835004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC09_ORR_PATTERNS][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe2526001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1010 |    MATCH
+  [TC09_ORR_PATTERNS][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe0137004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC09_ORR_PATTERNS][Cyc  7] PC=0x00000018->0x0000001c | Instr=0xe1938004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1010 |    MATCH
+  [TC09_ORR_PATTERNS][Cyc  8] PC=0x0000001c->0x00000020 | Instr=0xe58080fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=1010 |    MATCH
+[PASS] TC09_ORR_PATTERNS      | Cycles= 8 | Errors=0
+
+--- START TC10_REG_ALL15 ---
+  [TC10_REG_ALL15][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2802002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe2803003 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe2804004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe2805005 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe2806006 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc  7] PC=0x00000018->0x0000001c | Instr=0xe2807007 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc  8] PC=0x0000001c->0x00000020 | Instr=0xe2808008 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc  9] PC=0x00000020->0x00000024 | Instr=0xe2809009 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 10] PC=0x00000024->0x00000028 | Instr=0xe280a00a | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 11] PC=0x00000028->0x0000002c | Instr=0xe280b00b | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 12] PC=0x0000002c->0x00000030 | Instr=0xe280c00c | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 13] PC=0x00000030->0x00000034 | Instr=0xe280d00d | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 14] PC=0x00000034->0x00000038 | Instr=0xe280e00e | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 15] PC=0x00000038->0x0000003c | Instr=0xe081000e | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 16] PC=0x0000003c->0x00000040 | Instr=0xe0801000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 17] PC=0x00000040->0x00000044 | Instr=0xe0400000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC10_REG_ALL15][Cyc 18] PC=0x00000044->0x00000048 | Instr=0xe58010fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+[PASS] TC10_REG_ALL15         | Cycles=18 | Errors=0
+
+--- START TC11_R15_PC8 ---
+  [TC11_R15_PC8][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe28f1000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC11_R15_PC8][Cyc  2] PC=0x00000004->0x0000000c | Instr=0xe28ff000 | Cond=1 PCSrc=1 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC11_R15_PC8][Cyc  3] PC=0x0000000c->0x00000010 | Instr=0xe280200b | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC11_R15_PC8][Cyc  4] PC=0x00000010->0x00000014 | Instr=0xe0813002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC11_R15_PC8][Cyc  5] PC=0x00000014->0x00000018 | Instr=0xe58030fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+[PASS] TC11_R15_PC8           | Cycles= 5 | Errors=0
+
+--- START TC12_LDR_BASIC ---
+  [TC12_LDR_BASIC][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe5901000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC12_LDR_BASIC][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe5902010 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC12_LDR_BASIC][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe5903104 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC12_LDR_BASIC][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe0814002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC12_LDR_BASIC][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe0845003 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC12_LDR_BASIC][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe58050fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+[PASS] TC12_LDR_BASIC         | Cycles= 6 | Errors=0
+
+--- START TC13_STR_OVERWRITE ---
+  [TC13_STR_OVERWRITE][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801011 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC13_STR_OVERWRITE][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2802022 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC13_STR_OVERWRITE][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe5801020 | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+  [TC13_STR_OVERWRITE][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe5802024 | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+  [TC13_STR_OVERWRITE][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe5802020 | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+  [TC13_STR_OVERWRITE][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe5903020 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC13_STR_OVERWRITE][Cyc  7] PC=0x00000018->0x0000001c | Instr=0xe58030fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+[PASS] TC13_STR_OVERWRITE     | Cycles= 7 | Errors=0
+
+--- START TC14_BEQ_NOTAKEN ---
+  [TC14_BEQ_NOTAKEN][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe280100c | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC14_BEQ_NOTAKEN][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2802018 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC14_BEQ_NOTAKEN][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe051c002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1000 |    MATCH
+  [TC14_BEQ_NOTAKEN][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0x0a000000 | Cond=0 PCSrc=0 RegW=0 MemW=0 | Flags=1000 |    MATCH
+  [TC14_BEQ_NOTAKEN][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe2803005 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=1000 |    MATCH
+  [TC14_BEQ_NOTAKEN][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe58030fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=1000 |    MATCH
+[PASS] TC14_BEQ_NOTAKEN       | Cycles= 6 | Errors=0
+
+--- START TC15_BEQ_FWD ---
+  [TC15_BEQ_FWD][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801009 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC15_BEQ_FWD][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe251c009 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC15_BEQ_FWD][Cyc  3] PC=0x00000008->0x00000010 | Instr=0x0a000000 | Cond=1 PCSrc=1 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC15_BEQ_FWD][Cyc  4] PC=0x00000010->0x00000014 | Instr=0xe280200a | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC15_BEQ_FWD][Cyc  5] PC=0x00000014->0x00000018 | Instr=0xe58020fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0110 |    MATCH
+[PASS] TC15_BEQ_FWD           | Cycles= 5 | Errors=0
+
+--- START TC16_BEQ_BWD_LOOP ---
+  [TC16_BEQ_BWD_LOOP][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801003 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2802000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe2822004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe2511001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0010 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc  5] PC=0x00000010->0x00000014 | Instr=0x0a000001 | Cond=0 PCSrc=0 RegW=0 MemW=0 | Flags=0010 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe050c000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc  7] PC=0x00000018->0x00000008 | Instr=0x0afffffa | Cond=1 PCSrc=1 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc  8] PC=0x00000008->0x0000000c | Instr=0xe2822004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc  9] PC=0x0000000c->0x00000010 | Instr=0xe2511001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0010 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 10] PC=0x00000010->0x00000014 | Instr=0x0a000001 | Cond=0 PCSrc=0 RegW=0 MemW=0 | Flags=0010 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 11] PC=0x00000014->0x00000018 | Instr=0xe050c000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 12] PC=0x00000018->0x00000008 | Instr=0x0afffffa | Cond=1 PCSrc=1 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 13] PC=0x00000008->0x0000000c | Instr=0xe2822004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 14] PC=0x0000000c->0x00000010 | Instr=0xe2511001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 15] PC=0x00000010->0x0000001c | Instr=0x0a000001 | Cond=1 PCSrc=1 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 16] PC=0x0000001c->0x00000020 | Instr=0xe2823000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 17] PC=0x00000020->0x00000024 | Instr=0xe5803030 | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0110 |    MATCH
+  [TC16_BEQ_BWD_LOOP][Cyc 18] PC=0x00000024->0x00000028 | Instr=0xe58030fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0110 |    MATCH
+[PASS] TC16_BEQ_BWD_LOOP      | Cycles=18 | Errors=0
+
+--- START TC17_COND_ILLEGAL ---
+  [TC17_COND_ILLEGAL][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801055 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC17_COND_ILLEGAL][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe050c000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC17_COND_ILLEGAL][Cyc  3] PC=0x00000008->0x0000000c | Instr=0x12801001 | Cond=0 PCSrc=0 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC17_COND_ILLEGAL][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0x15901020 | Cond=0 PCSrc=0 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC17_COND_ILLEGAL][Cyc  5] PC=0x00000010->0x00000014 | Instr=0x15801020 | Cond=0 PCSrc=0 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC17_COND_ILLEGAL][Cyc  6] PC=0x00000014->0x00000018 | Instr=0x12502001 | Cond=0 PCSrc=0 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC17_COND_ILLEGAL][Cyc  7] PC=0x00000018->0x0000001c | Instr=0xec000000 | Cond=1 PCSrc=0 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC17_COND_ILLEGAL][Cyc  8] PC=0x0000001c->0x00000020 | Instr=0xe2813000 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC17_COND_ILLEGAL][Cyc  9] PC=0x00000020->0x00000024 | Instr=0xe58030fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0110 |    MATCH
+[PASS] TC17_COND_ILLEGAL      | Cycles= 9 | Errors=0
+
+--- START TC18_INTEGRATION ---
+  [TC18_INTEGRATION][Cyc  1] PC=0x00000000->0x00000004 | Instr=0xe2801009 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC18_INTEGRATION][Cyc  2] PC=0x00000004->0x00000008 | Instr=0xe2802006 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC18_INTEGRATION][Cyc  3] PC=0x00000008->0x0000000c | Instr=0xe0813002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC18_INTEGRATION][Cyc  4] PC=0x0000000c->0x00000010 | Instr=0xe0434001 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC18_INTEGRATION][Cyc  5] PC=0x00000010->0x00000014 | Instr=0xe0035004 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC18_INTEGRATION][Cyc  6] PC=0x00000014->0x00000018 | Instr=0xe1856002 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC18_INTEGRATION][Cyc  7] PC=0x00000018->0x0000001c | Instr=0xe5806040 | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0000 |    MATCH
+  [TC18_INTEGRATION][Cyc  8] PC=0x0000001c->0x00000020 | Instr=0xe5907040 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0000 |    MATCH
+  [TC18_INTEGRATION][Cyc  9] PC=0x00000020->0x00000024 | Instr=0xe056c007 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0110 |    MATCH
+  [TC18_INTEGRATION][Cyc 10] PC=0x00000024->0x0000002c | Instr=0x0a000000 | Cond=1 PCSrc=1 RegW=0 MemW=0 | Flags=0110 |    MATCH
+  [TC18_INTEGRATION][Cyc 11] PC=0x0000002c->0x00000030 | Instr=0xe051c007 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0010 |    MATCH
+  [TC18_INTEGRATION][Cyc 12] PC=0x00000030->0x00000034 | Instr=0x0a000000 | Cond=0 PCSrc=0 RegW=0 MemW=0 | Flags=0010 |    MATCH
+  [TC18_INTEGRATION][Cyc 13] PC=0x00000034->0x00000038 | Instr=0xe2809003 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0010 |    MATCH
+  [TC18_INTEGRATION][Cyc 14] PC=0x00000038->0x0000003c | Instr=0xe087a009 | Cond=1 PCSrc=0 RegW=1 MemW=0 | Flags=0010 |    MATCH
+  [TC18_INTEGRATION][Cyc 15] PC=0x0000003c->0x00000040 | Instr=0xe580a064 | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0010 |    MATCH
+  [TC18_INTEGRATION][Cyc 16] PC=0x00000040->0x00000044 | Instr=0xe580a0fc | Cond=1 PCSrc=0 RegW=0 MemW=1 | Flags=0010 |    MATCH
+[PASS] TC18_INTEGRATION       | Cycles=16 | Errors=0
+========================================================================
+[SCOREBOARD] SUMMARY: 18/18 PASSED | 0 FAILED | Cycles=144 | Errors=0
+             VERDICT: >>> ALL PASS <<<
+========================================================================

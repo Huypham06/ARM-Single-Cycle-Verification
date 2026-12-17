@@ -1,0 +1,9 @@
+// tests/test_memory/tc12_ldr_basic.hex
+// Muc tieu: Kiem tra lenh LDR tai nhieu dia chi, du lieu bang 0 va offset Imm12 >= 0x100
+// Preload DMEM: [0x00]=0x00000000, [0x10]=0x12345678, [0x104]=0xABCDEF01
+E5901000  // 0x00: LDR  R1, [R0, #0x00]  ; R1 = DMEM[0x00] = 0x00000000 (du lieu 0)
+E5902010  // 0x04: LDR  R2, [R0, #0x10]  ; R2 = DMEM[0x10] = 0x12345678
+E5903104  // 0x08: LDR  R3, [R0, #0x104] ; R3 = DMEM[0x104] = 0xABCDEF01 (Imm12 >= 256)
+E0814002  // 0x0C: ADD  R4, R1, R2       ; R4 = 0x12345678
+E0845003  // 0x10: ADD  R5, R4, R3       ; R5 = 0x12345678 + 0xABCDEF01 = 0xBE024579
+E58050FC  // 0x14: STR  R5, [R0, #0xFC]  ; HALT (ghi 0xBE024579 vao dia chi 0xFC)

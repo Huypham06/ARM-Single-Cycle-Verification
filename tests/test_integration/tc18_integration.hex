@@ -1,0 +1,19 @@
+// tests/test_integration/tc18_integration.hex
+// Muc tieu: Chuong trinh tich hop day du 7/7 lenh (ADD, SUB, AND, ORR, STR, LDR, BEQ)
+E2801009  // 0x00: ADD  R1,  R0, #9       ; R1 = 9
+E2802006  // 0x04: ADD  R2,  R0, #6       ; R2 = 6
+E0813002  // 0x08: ADD  R3,  R1, R2       ; R3 = 9 + 6 = 15 (0x0F)
+E0434001  // 0x0C: SUB  R4,  R3, R1       ; R4 = 15 - 9 = 6
+E0035004  // 0x10: AND  R5,  R3, R4       ; R5 = 15 & 6 = 6
+E1856002  // 0x14: ORR  R6,  R5, R2       ; R6 = 6 | 6 = 6
+E5806040  // 0x18: STR  R6,  [R0, #0x40]  ; DMEM[0x40] = 6
+E5907040  // 0x1C: LDR  R7,  [R0, #0x40]  ; R7 = DMEM[0x40] = 6
+E056C007  // 0x20: SUBS R12, R6, R7       ; R12 = 6 - 6 = 0 (Z=1)
+0A000000  // 0x24: BEQ  +0                ; Taken -> PC = 0x24 + 8 = 0x2C (bo qua 0x28)
+E2808063  // 0x28: ADD  R8,  R0, #99      ; [BI BO QUA]
+E051C007  // 0x2C: SUBS R12, R1, R7       ; R12 = 9 - 6 = 3 (Z=0)
+0A000000  // 0x30: BEQ  +0                ; Not-Taken -> PC = 0x34
+E2809003  // 0x34: ADD  R9,  R0, #3       ; R9 = 3
+E087A009  // 0x38: ADD  R10, R7, R9       ; R10 = 6 + 3 = 9
+E580A064  // 0x3C: STR  R10, [R0, #0x64]  ; DMEM[0x64] = 9
+E580A0FC  // 0x40: STR  R10, [R0, #0xFC]  ; HALT (ghi 9 vao dia chi 0xFC)

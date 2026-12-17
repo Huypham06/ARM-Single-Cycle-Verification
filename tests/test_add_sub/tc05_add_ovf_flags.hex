@@ -1,0 +1,10 @@
+// tests/test_add_sub/tc05_add_ovf_flags.hex
+// Muc tieu: Kiem tra tran so hoc 32-bit va kich hoat du 4 co N, Z, C, V cua ADDS
+// Preload DMEM: [0x00] = 0x7FFFFFFF, [0x04] = 0xFFFFFFFF
+E5901000  // 0x00: LDR  R1, [R0, #0x00]  ; R1 = 0x7FFFFFFF (+2^31 - 1)
+E5902004  // 0x04: LDR  R2, [R0, #0x04]  ; R2 = 0xFFFFFFFF (-1 / 2^32 - 1)
+E2913001  // 0x08: ADDS R3, R1, #1       ; R3 = 0x80000000 (N=1, Z=0, C=0, V=1 - tran co dau)
+E2924001  // 0x0C: ADDS R4, R2, #1       ; R4 = 0x00000000 (N=0, Z=1, C=1, V=0 - tran khong dau)
+E0935003  // 0x10: ADDS R5, R3, R3       ; R5 = 0x00000000 (N=0, Z=1, C=1, V=1 - Z+C+V cung luc)
+E0846005  // 0x14: ADD  R6, R4, R5       ; R6 = 0 + 0 = 0
+E58060FC  // 0x18: STR  R6, [R0, #0xFC]  ; HALT (ghi 0 vao dia chi 0xFC)

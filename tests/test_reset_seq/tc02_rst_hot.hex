@@ -1,0 +1,6 @@
+// tests/test_reset_seq/tc02_rst_hot.hex
+// Muc tieu: Chay 2 lenh lam thay doi R1, R2 va co N=1, sau do reset nong va chay lai tu dau
+E2501001  // 0x00: SUBS R1, R0, #1       ; R1 = 0 - 1 = 0xFFFFFFFF (N=1, Z=0, C=0, V=0)
+E280200A  // 0x04: ADD  R2, R0, #10      ; R2 = 10
+E0813002  // 0x08: ADD  R3, R1, R2       ; R3 = -1 + 10 = 9
+E58030FC  // 0x0C: STR  R3, [R0, #0xFC]  ; HALT (ghi 9 vao dia chi 0xFC)

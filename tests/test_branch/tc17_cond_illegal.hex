@@ -1,0 +1,12 @@
+// tests/test_branch/tc17_cond_illegal.hex
+// Muc tieu: Kiem tra CondEx=0 chan ghi thanh ghi/DMEM/Flags va Op=11 khong gay tac dung phu
+// Preload DMEM: [0x20]=0x00000099
+E2801055  // 0x00: ADD    R1,  R0, #0x55    ; R1 = 0x55
+E050C000  // 0x04: SUBS   R12, R0, R0       ; R12 = 0 -> dat Z=1 (Cond NE se sai)
+12801001  // 0x08: ADDNE  R1,  R0, #1       ; CondEx=0 -> chan RegWrite (R1 giu 0x55)
+15901020  // 0x0C: LDRNE  R1,  [R0, #0x20]  ; CondEx=0 -> chan RegWrite (R1 giu 0x55)
+15801020  // 0x10: STRNE  R1,  [R0, #0x20]  ; CondEx=0 -> chan MemWrite (DMEM[0x20] giu 0x99)
+12502001  // 0x14: SUBSNE R2,  R0, #1       ; CondEx=0 -> chan FlagWrite & RegWrite
+EC000000  // 0x18: UNIMP  Op=11             ; Ma lenh chua ho tro -> khong ghi bat ky gi
+E2813000  // 0x1C: ADD    R3,  R1, #0       ; R3 = R1 = 0x55 (xac nhan R1 khong bi hong)
+E58030FC  // 0x20: STR    R3,  [R0, #0xFC]  ; HALT (ghi 0x55 vao dia chi 0xFC)

@@ -1,0 +1,11 @@
+// tests/test_logic/tc09_orr_patterns.hex
+// Muc tieu: Kiem tra lenh ORR voi mau bit xen ke va bao toan co C, V khi ANDS/ORRS
+// Preload DMEM: [0x04]=0xFFFFFFFF, [0x08]=0x55555555, [0x0C]=0xAAAAAAAA
+E5902004  // 0x00: LDR  R2, [R0, #0x04]  ; R2 = 0xFFFFFFFF
+E5903008  // 0x04: LDR  R3, [R0, #0x08]  ; R3 = 0x55555555
+E590400C  // 0x08: LDR  R4, [R0, #0x0C]  ; R4 = 0xAAAAAAAA
+E1835004  // 0x0C: ORR  R5, R3, R4       ; R5 = 0x55555555 | 0xAAAAAAAA = 0xFFFFFFFF
+E2526001  // 0x10: SUBS R6, R2, #1       ; R6 = 0xFFFFFFFE (N=1, Z=0, C=1, V=0 - dat C=1)
+E0137004  // 0x14: ANDS R7, R3, R4       ; R7 = 0x00000000 (N=0, Z=1; C=1, V=0 giu nguyen!)
+E1938004  // 0x18: ORRS R8, R3, R4       ; R8 = 0xFFFFFFFF (N=1, Z=0; C=1, V=0 giu nguyen!)
+E58080FC  // 0x1C: STR  R8, [R0, #0xFC]  ; HALT (ghi 0xFFFFFFFF vao dia chi 0xFC)

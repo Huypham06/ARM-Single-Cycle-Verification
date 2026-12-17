@@ -1,0 +1,9 @@
+// tests/test_add_sub/tc07_sub_neg_ovf.hex
+// Muc tieu: Kiem tra SUB cho ket qua am (bu 2) va tran co dau (V=1)
+// Preload DMEM: [0x08] = 0x80000000
+E2801005  // 0x00: ADD  R1, R0, #5       ; R1 = 5
+E2502001  // 0x04: SUBS R2, R0, #1       ; R2 = 0 - 1 = 0xFFFFFFFF (-1, N=1, Z=0, C=0, V=0)
+E0523001  // 0x08: SUBS R3, R2, R1       ; R3 = -1 - 5 = -6 (0xFFFFFFFA, N=1, Z=0, C=1, V=0)
+E5904008  // 0x0C: LDR  R4, [R0, #0x08]  ; R4 = 0x80000000 (-2^31)
+E2545001  // 0x10: SUBS R5, R4, #1       ; R5 = 0x7FFFFFFF (N=0, Z=0, C=1, V=1 - tran am sang duong)
+E58050FC  // 0x14: STR  R5, [R0, #0xFC]  ; HALT (ghi 0x7FFFFFFF vao dia chi 0xFC)

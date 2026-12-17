@@ -1,0 +1,8 @@
+// tests/test_branch/tc14_beq_notaken.hex
+// Muc tieu: Kiem tra BEQ Not-Taken khi Z=0 (hai toan hang khac nhau -> PC = PC + 4)
+E280100C  // 0x00: ADD  R1,  R0, #12     ; R1 = 12
+E2802018  // 0x04: ADD  R2,  R0, #24     ; R2 = 24
+E051C002  // 0x08: SUBS R12, R1, R2      ; R12 = 12 - 24 = -12 (Z=0)
+0A000000  // 0x0C: BEQ  +0               ; Z=0 -> Not-Taken, PC = 0x0C + 4 = 0x10
+E2803005  // 0x10: ADD  R3,  R0, #5      ; R3 = 5 (duoc thuc thi binh thuong)
+E58030FC  // 0x14: STR  R3,  [R0, #0xFC] ; HALT (ghi 5 vao dia chi 0xFC)

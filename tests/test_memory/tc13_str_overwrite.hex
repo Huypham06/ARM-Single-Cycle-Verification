@@ -1,0 +1,9 @@
+// tests/test_memory/tc13_str_overwrite.hex
+// Muc tieu: Kiem tra lenh STR ghi nhieu dia chi, ghi de dia chi cu (Overwrite) va LDR doc lai
+E2801011  // 0x00: ADD  R1, R0, #0x11    ; R1 = 0x11
+E2802022  // 0x04: ADD  R2, R0, #0x22    ; R2 = 0x22
+E5801020  // 0x08: STR  R1, [R0, #0x20]  ; DMEM[0x20] = 0x11 (ghi lan 1)
+E5802024  // 0x0C: STR  R2, [R0, #0x24]  ; DMEM[0x24] = 0x22 (dia chi thu 2)
+E5802020  // 0x10: STR  R2, [R0, #0x20]  ; DMEM[0x20] = 0x22 (ghi de dia chi 0x20)
+E5903020  // 0x14: LDR  R3, [R0, #0x20]  ; R3 = DMEM[0x20] = 0x22 (doc lai kiem chung)
+E58030FC  // 0x18: STR  R3, [R0, #0xFC]  ; HALT (ghi 0x22 vao dia chi 0xFC)

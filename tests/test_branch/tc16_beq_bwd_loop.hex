@@ -1,0 +1,12 @@
+// tests/test_branch/tc16_beq_bwd_loop.hex
+// Muc tieu: Kiem tra vong lap dung BEQ nhay lui (Imm24 am = -6 -> 0xFFFFFA), cong 4 ba lan
+E2801003  // 0x00: ADD  R1,  R0, #3      ; R1 = 3 (bien dem vong lap)
+E2802000  // 0x04: ADD  R2,  R0, #0      ; R2 = 0 (tong tich luy)
+E2822004  // 0x08: ADD  R2,  R2, #4      ; LOOP: R2 = R2 + 4
+E2511001  // 0x0C: SUBS R1,  R1, #1      ; R1 = R1 - 1 (cap nhat co Z)
+0A000001  // 0x10: BEQ  +1               ; Neu R1 == 0 (Z=1) -> PC = 0x10 + 8 + 4 = 0x1C (DONE)
+E050C000  // 0x14: SUBS R12, R0, R0      ; Dat Z=1 de BEQ ben duoi luon nhay
+0AFFFFFA  // 0x18: BEQ  -6               ; Nhay lui: PC = 0x18 + 8 - 24 = 0x08 (LOOP)
+E2823000  // 0x1C: ADD  R3,  R2, #0      ; DONE: R3 = R2 = 12
+E5803030  // 0x20: STR  R3,  [R0, #0x30] ; DMEM[0x30] = 12
+E58030FC  // 0x24: STR  R3,  [R0, #0xFC] ; HALT (ghi 12 vao dia chi 0xFC)
